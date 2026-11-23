@@ -732,6 +732,102 @@
    "name": "4_area_triangulo.png",
    "kind": "image",
    "path": "data/files/0-0-1/127-4_area_triangulo.png"
+  },
+  {
+   "slot": "1-3-0",
+   "name": "Semana13_Alumnos_Lista_Doble_Circular.zip",
+   "kind": "file",
+   "path": "data/files/1-3-0/128-Semana13_Alumnos_Lista_Doble_Circular.zip"
+  },
+  {
+   "slot": "1-3-0",
+   "name": "01_insertarInicio.png",
+   "kind": "image",
+   "path": "data/files/1-3-0/129-01_insertarInicio.png"
+  },
+  {
+   "slot": "1-3-0",
+   "name": "02_insertarFinal.png",
+   "kind": "image",
+   "path": "data/files/1-3-0/130-02_insertarFinal.png"
+  },
+  {
+   "slot": "1-3-0",
+   "name": "03_obtenerNodo.png",
+   "kind": "image",
+   "path": "data/files/1-3-0/131-03_obtenerNodo.png"
+  },
+  {
+   "slot": "1-3-0",
+   "name": "04_insertarPosicion.png",
+   "kind": "image",
+   "path": "data/files/1-3-0/132-04_insertarPosicion.png"
+  },
+  {
+   "slot": "1-3-0",
+   "name": "05_insertarDespuesDe.png",
+   "kind": "image",
+   "path": "data/files/1-3-0/133-05_insertarDespuesDe.png"
+  },
+  {
+   "slot": "1-3-0",
+   "name": "06_eliminarInicio.png",
+   "kind": "image",
+   "path": "data/files/1-3-0/134-06_eliminarInicio.png"
+  },
+  {
+   "slot": "1-3-0",
+   "name": "07_eliminarFinal.png",
+   "kind": "image",
+   "path": "data/files/1-3-0/135-07_eliminarFinal.png"
+  },
+  {
+   "slot": "1-3-0",
+   "name": "08_eliminarPosicion.png",
+   "kind": "image",
+   "path": "data/files/1-3-0/136-08_eliminarPosicion.png"
+  },
+  {
+   "slot": "1-3-0",
+   "name": "09_eliminarPorCodigo.png",
+   "kind": "image",
+   "path": "data/files/1-3-0/137-09_eliminarPorCodigo.png"
+  },
+  {
+   "slot": "1-3-0",
+   "name": "10_buscarPorCodigo.png",
+   "kind": "image",
+   "path": "data/files/1-3-0/138-10_buscarPorCodigo.png"
+  },
+  {
+   "slot": "1-3-0",
+   "name": "11_buscarPosicion.png",
+   "kind": "image",
+   "path": "data/files/1-3-0/139-11_buscarPosicion.png"
+  },
+  {
+   "slot": "1-3-0",
+   "name": "12_recorrerAdelante.png",
+   "kind": "image",
+   "path": "data/files/1-3-0/140-12_recorrerAdelante.png"
+  },
+  {
+   "slot": "1-3-0",
+   "name": "13_recorrerAtras.png",
+   "kind": "image",
+   "path": "data/files/1-3-0/141-13_recorrerAtras.png"
+  },
+  {
+   "slot": "1-3-0",
+   "name": "14_ordenarPorPromedio.png",
+   "kind": "image",
+   "path": "data/files/1-3-0/142-14_ordenarPorPromedio.png"
+  },
+  {
+   "slot": "1-3-0",
+   "name": "15_intercambiar.png",
+   "kind": "image",
+   "path": "data/files/1-3-0/143-15_intercambiar.png"
   }
  ]
 }
