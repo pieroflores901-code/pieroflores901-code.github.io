@@ -888,6 +888,168 @@
    "kind": "file",
    "path": "data/files/0-3-3/151-Semana_08_TRAMA.pdf",
    "text": "TRAMA / TALLER VII: DESARROLLO DE APLICACIONES SEMANA 08 \nINGENIERÍA DE SISTEMAS · INFORME TÉCNICO 01 / 09\nSERIE DE INFORMES / PROYECTO TRAMA V3 \nSEMANA 08 \nPruebas y despliegue a\nproducción \nDocumentar el funcionamiento, empaquetar el proyecto y plantear un despliegue\nseguro y verificable. \nJUnit · JAR · Docker · HTTPS · manual de usuario \nMAPA DE APRENDIZAJE \n01 \nPruebas \n02 \nArtefacto JAR \n03 \nEntorno y datos \n04 \nPublicación \nCONTENIDO / 8 TEMAS\n01 Pruebas integrales y preparación de la aplicación 02 \n02 Generación de artefactos de producción 03 \n03 Introducción a Docker y Docker Compose 04 \n04 Contenerización de React, Spring Boot y MySQL 05 \n05 Configuración de variables de entorno y persistencia de datos 06 \n06 Despliegue en un servidor de producción, configuración de dominio y HTTPS 07 \n07 Entrega de informe final (manual de usuario) 08 \n08 Entrega de código fuente 09\nBase documental: Guía de Actividades, código fuente TRAMA V3 y parche de administración. Los ejemplos propuestos se\ndistinguen de las funciones comprobadas. \nTRAMA / TALLER VII: DESARROLLO DE APLICACIONES SEMANA 08 \nINGENIERÍA DE SISTEMAS · INFORME TÉCNICO 02 / 09 \nACTIVIDAD 01 / PRUEBAS Y DESPLIEGUE A PRODUCCIÓN \nPruebas integrales y preparación de la\naplicación \n01 FUNDAMENTO TÉCNICO \nLas pruebas unitarias revisan funciones aisladas; las de integración comprueban componentes y\npersistencia; las de extremo a extremo reproducen flujos de usuario. Un resultado correcto en\nuna categoría no garantiza automáticamente las demás. \n02 APLICACIÓN EN TRAMA V3 \nEl registro aportado del 14/12/2026 muestra 71 pruebas, 0 fallos, 0 errores y 0 omitidas, con\nBUILD SUCCESS. Los tests incluyen AulaPlusTest, RolesCursosTest, PlanificadorTest,\nFlujoUsuariosTest y pruebas de Microsoft y conexión. La prueba utiliza H2 en memoria para\nparte del conjunto. \n03 PROCEDIMIENTO PRÁCTICO \nEjecutar Clean and Build. Registrar resultados de Surefire. Iniciar la aplicación, consultar\n/api/health y probar una matrícula gratuita. Revisar en sesiones separadas asignación, editor,\ncompra de ensayo, pago, aula y certificado. Registrar evidencia real y resultado por caso. \n04 EJEMPLO / REFERENCIA TÉCNICA \nmvn clean package\nTests run: 71, Failures: 0, Errors: 0, Skipped: 0\nBUILD SUCCESS\n// Registro aportado por el usuario; no reproducido aquí. \n05 RESULTADO ESPERADO / CONSIDERACIONES \nSe verificó arranque Tomcat 8081 en el registro posterior. No se afirma que el cambio de\nportada, pago real o certificado se hayan probado integralmente en esta entrega. \nReferencia: backend/src/test/java; registros de NetBeans del usuario \nTRAMA / TALLER VII: DESARROLLO DE APLICACIONES SEMANA 08 \nINGENIERÍA DE SISTEMAS · INFORME TÉCNICO 03 / 09 \nACTIVIDAD 02 / PRUEBAS Y DESPLIEGUE A PRODUCCIÓN \nGeneración de artefactos de producción \n01 FUNDAMENTO TÉCNICO \nUn artefacto de producción es el resultado compilado y empaquetado para ejecutar o distribuir.\nReact genera recursos estáticos; Spring Boot crea un JAR que incorpora clases, dependencias y\nrecursos. Separar código fuente de artefactos facilita reproducibilidad. \n02 APLICACIÓN EN TRAMA V3 \nnpm run build ejecuta Vite y el script postbuild copia la interfaz a\nbackend/src/main/resources/web-trama. Maven empaqueta trama-backend-1.0.0.jar y el\nplugin Boot lo convierte en ejecutable. El archivo de configuración externo se mantiene\nseparado. \n03 PROCEDIMIENTO PRÁCTICO \nSi se editó React, instalar dependencias, ejecutar lint y build. Desde backend ejecutar clean\npackage. Localizar el JAR en target. Probar el JAR desde backend con la configuración correcta.\nVerificar salud y contenido estático antes de distribuir. \n04 EJEMPLO / REFERENCIA TÉCNICA \ncd frontend\nnpm ci && npm run lint && npm run build\ncd ../backend\nmvn clean package\njava -jar target/trama-backend-1.0.0.jar \n05 RESULTADO ESPERADO / CONSIDERACIONES \nEl JAR ya incluye la interfaz; no hace falta un servidor Node separado en modo integrado.\nNunca distribuir el archivo local con secretos reales. \nReferencia: frontend/scripts/publicar-frontend.mjs; backend/pom.xml \nTRAMA / TALLER VII: DESARROLLO DE APLICACIONES SEMANA 08 \nINGENIERÍA DE SISTEMAS · INFORME TÉCNICO 04 / 09 \nACTIVIDAD 03 / PRUEBAS Y DESPLIEGUE A PRODUCCIÓN \nIntroducción a Docker y Docker Compose \n01 FUNDAMENTO TÉCNICO \nDocker empaqueta una aplicación y sus dependencias en una imagen; un contenedor es una\ninstancia de esa imagen. Compose permite declarar varios servicios, redes, variables y\nvolúmenes en un archivo. Un volumen persiste datos más allá de la vida del contenedor. \n02 APLICACIÓN EN TRAMA V3 \nEl ZIP revisado no incluye Dockerfile ni compose.yaml. TRAMA funciona actualmente con\nNetBeans, MySQL instalado y Cloudflare. Docker es una alternativa propuesta para reproducir\nel entorno y separar la base del proceso Java. \n03 PROCEDIMIENTO PRÁCTICO \nInstalar Docker Desktop compatible y comprobar el motor. Crear un entorno de ensayo fuera\nde la instalación actual. Definir servicios app y db. Construir la imagen y revisar los registros. No\napuntar un contenedor de prueba a los datos reales sin respaldo. \n04 EJEMPLO / REFERENCIA TÉCNICA \ndocker version\ndocker compose version\ndocker compose up -d --build\ndocker compose ps\ndocker compose logs -f app \n05 RESULTADO ESPERADO / CONSIDERACIONES \nLos últimos tres comandos requieren un compose.yaml previamente creado. Docker no está\ninstalado ni probado por esta entrega; el manual lo explica como propuesta. \nReferencia: GuiaActividades.pdf, semana 08; arquitectura y POM del proyecto \nTRAMA / TALLER VII: DESARROLLO DE APLICACIONES SEMANA 08 \nINGENIERÍA DE SISTEMAS · INFORME TÉCNICO 05 / 09 \nACTIVIDAD 04 / PRUEBAS Y DESPLIEGUE A PRODUCCIÓN \nContenerización de React, Spring Boot y\nMySQL \n01 FUNDAMENTO TÉCNICO \nLa contenerización puede usar compilación multietapa: Node construye React, Maven compila\nJava y una imagen JRE ejecuta el JAR. MySQL se ejecuta en otro contenedor con volumen\npersistente. En modo integrado solo se necesita un servicio web en ejecución. \n02 APLICACIÓN EN TRAMA V3 \nComo la interfaz está empaquetada en Spring Boot, se propone generar los recursos con npm y\nel JAR con Maven antes de construir una imagen Java. El SQL independiente inicializa una base\nvacía. El servicio MySQL debe usar la red interna y no publicar 3306 en Internet. \n03 PROCEDIMIENTO PRÁCTICO \nGenerar el JAR integrado según el tema anterior. Crear el Dockerfile propuesto en backend.\nConstruir la imagen y definir un servicio db separado en Compose. Configurar la URL JDBC con\nhostname db. Ejecutar una prueba de salud. Validar reinicio y persistencia antes de producción. \n04 EJEMPLO / REFERENCIA TÉCNICA \n# Dockerfile propuesto (backend)\nFROM eclipse-temurin:21-jre\nWORKDIR /app\nCOPY target/trama-backend-1.0.0.jar app.jar\nEXPOSE 8081\nENTRYPOINT [\"java\",\"-jar\",\"app.jar\"] \n05 RESULTADO ESPERADO / CONSIDERACIONES \nEl Dockerfile es un ejemplo no probado aquí. La configuración de base y el puerto se inyectan al\nejecutar; React viaja dentro del JAR ya compilado. \nReferencia: GuiaActividades.pdf, semana 08; LEEME.md; backend/pom.xml \nTRAMA / TALLER VII: DESARROLLO DE APLICACIONES SEMANA 08 \nINGENIERÍA DE SISTEMAS · INFORME TÉCNICO 06 / 09 \nACTIVIDAD 05 / PRUEBAS Y DESPLIEGUE A PRODUCCIÓN \nConfiguración de variables de entorno y\npersistencia de datos \n01 FUNDAMENTO TÉCNICO \nLas variables de entorno permiten separar configuración de código. Los volúmenes de Docker\nguardan datos entre reinicios; las copias de seguridad protegen contra pérdida y cambios\ndefectuosos. Los secretos deben estar fuera del control de versiones. \n02 APLICACIÓN EN TRAMA V3 \nSpring Boot puede recibir SPRING_DATASOURCE_URL, USERNAME y PASSWORD mediante\nel entorno. Las propiedades de OAuth y URLs públicas también necesitan configuración\nexterna. En Compose la base usaría un volumen en /var/lib/mysql. El SQL de inicialización se\nejecutaría solo sobre un volumen vacío. \n03 PROCEDIMIENTO PRÁCTICO \nCrear un archivo .env privado o usar un gestor de secretos. Configurar credenciales distintas de\nroot para la aplicación cuando sea posible. Definir el volumen de MySQL y verificar que una fila\nde ensayo persiste tras reiniciar. Respaldar y comprobar restauración en un esquema separado. \n04 EJEMPLO / REFERENCIA TÉCNICA \nSPRING_DATASOURCE_URL=jdbc:mysql://db:3306/trama_sistemas\nSPRING_DATASOURCE_USERNAME=trama_app\nSPRING_DATASOURCE_PASSWORD=<secreto>\nSERVER_PORT=8081\n# Volumen propuesto: trama_data:/var/lib/mysql \n05 RESULTADO ESPERADO / CONSIDERACIONES \nNo incluir credenciales reales ni archivos de configuración personal. No ejecutar docker\ncompose down -v en un entorno con datos que se deben conservar. \nReferencia: backend/config/application-local.properties.example; instalacion-independiente/Trama_nueva.sql \nTRAMA / TALLER VII: DESARROLLO DE APLICACIONES SEMANA 08 \nINGENIERÍA DE SISTEMAS · INFORME TÉCNICO 07 / 09 \nACTIVIDAD 06 / PRUEBAS Y DESPLIEGUE A PRODUCCIÓN \nDespliegue en un servidor de producción,\nconfiguración de dominio y HTTPS \n01 FUNDAMENTO TÉCNICO \nEl despliegue publica una aplicación para usuarios externos. HTTPS protege comunicaciones y\nun dominio estable conserva enlaces. El servidor debe mantenerse disponible, actualizarse y\ncontar con copias de seguridad, observabilidad y controles de acceso. \n02 APLICACIÓN EN TRAMA V3 \nLa instalación del usuario funciona en puerto 8081 y utiliza un túnel rápido de Cloudflare para\ndemostración. No equivale a hosting permanente: depende del proceso Java, conexión y túnel.\nUn dominio estable requeriría un túnel nombrado o servidor con proxy TLS. \n03 PROCEDIMIENTO PRÁCTICO \nIniciar Java y verificar salud local. Ejecutar el túnel de demostración hacia 8081. Configurar\napp.frontend-url, app.backend-url y retorno OAuth con el dominio publicado. Validar HTTPS,\nsesión, catálogo y certificado desde otro dispositivo. Para producción, utilizar dominio estable,\nrespaldos y gestión de secretos. \n04 EJEMPLO / REFERENCIA TÉCNICA \ncloudflared tunnel --url http://localhost:8081\napp.frontend-url=https://DOMINIO_PUBLICO\napp.backend-url=https://DOMINIO_PUBLICO\nserver.servlet.session.cookie.secure=true\nCallback: https://DOMINIO_PUBLICO/login/oauth2/code/google \n05 RESULTADO ESPERADO / CONSIDERACIONES \nSi cambia el túnel rápido, actualizar URLs y callback OAuth. No divulgar credenciales; rotar\nsecretos expuestos. La operación permanente no se ha implementado ni verificado aquí. \nReferencia: LEEME.md; documentacion/CONFIGURAR_GOOGLE_MICROSOFT.md; registro de instalación \nTRAMA / TALLER VII: DESARROLLO DE APLICACIONES SEMANA 08 \nINGENIERÍA DE SISTEMAS · INFORME TÉCNICO 08 / 09 \nACTIVIDAD 07 / PRUEBAS Y DESPLIEGUE A PRODUCCIÓN \nEntrega de informe final (manual de\nusuario) \n01 FUNDAMENTO TÉCNICO \nUn manual de usuario explica tareas por perfil con un recorrido claro, requisitos previos,\nacciones y resultado esperado. Debe describir el sistema tal como funciona y diferenciar\nfuncionalidades pendientes de prueba. \n02 APLICACIÓN EN TRAMA V3 \nTRAMA dispone de catálogo, Mi ruta, campus estudiantil, taller docente y gestión\nadministrativa. El planificador no equivale a matrícula; los cursos de pago requieren docente y\nprecio. El comprobante se revisa manualmente. El certificado se habilita al cumplir todas las\nactividades. \n03 PROCEDIMIENTO PRÁCTICO \nEstudiante: iniciar sesión, elegir curso, matricularse o pagar, entrar al aula, completar\nactividades y descargar certificado cuando esté disponible. Docente: crear curso, definir oferta,\npreparar unidades y calificar. Administrador: asignar docentes, editar ficha/portada, desactivar\ncursos, revisar pagos e historial. \n04 EJEMPLO / REFERENCIA TÉCNICA \nRutas de referencia:\n/cursos · /mi-ruta · /estudiante · /docente · /admin\n/admin/pagos · /aula/{slug} · /certificados\n/verificar-certificado/{codigo} \n05 RESULTADO ESPERADO / CONSIDERACIONES \nPara problemas, revisar sesión, rol, docente asignado, precio y estado. No volver a importar\nMySQL por un error de interfaz. El manual describe funciones disponibles en código, no\ncertifica todas las pruebas. \nReferencia: frontend/src/navegacion/Navegador.jsx; LEEME.md; CertificadosServicio.java \nTRAMA / TALLER VII: DESARROLLO DE APLICACIONES SEMANA 08 \nINGENIERÍA DE SISTEMAS · INFORME TÉCNICO 09 / 09 \nACTIVIDAD 08 / PRUEBAS Y DESPLIEGUE A PRODUCCIÓN \nEntrega de código fuente \n01 FUNDAMENTO TÉCNICO \nUna entrega técnica incluye código reproducible, dependencias declaradas, scripts SQL,\ninstrucciones y evidencia de pruebas. Debe excluir secretos, dependencias generadas y datos\nprivados. El control de versiones facilita auditoría y mantenimiento. \n02 APLICACIÓN EN TRAMA V3 \nEl ZIP completo TRAMA V3 contiene backend, frontend, base-de-datos,\ninstalacion-independiente y documentacion. El parche administrativo contiene 11 archivos de\nactualización y no sustituye el proyecto completo. Conserva el esquema existente y añade\noperaciones de edición. \n03 PROCEDIMIENTO PRÁCTICO \nCrear respaldo del proyecto y de MySQL. Entregar el ZIP completo de fuente revisado junto\ncon instrucciones y el parche si se requiere actualizar. Excluir application-local.properties real,\nnode_modules, datos de usuarios y tokens. Comprobar que pom.xml y package-lock.json\nexisten y ejecutar una compilación limpia. \n04 EJEMPLO / REFERENCIA TÉCNICA \nTrama/\nbackend/ (pom.xml, src, config de ejemplo)\nfrontend/ (src, package.json, lockfile)\nbase-de-datos/\ninstalacion-independiente/\ndocumentacion/ \n05 RESULTADO ESPERADO / CONSIDERACIONES \nLa entrega académica de informes no sustituye la entrega del repositorio. El código fuente debe\nadjuntarse por separado y verificarse antes de publicarlo. \nReferencia: LEEME.md; ACTUALIZACION_ADMIN.txt; ZIP TRAMA V3"
+  },
+  {
+   "slot": "1-3-1",
+   "name": "Semana14_Almacen (1).zip",
+   "kind": "file",
+   "path": "data/files/1-3-1/152-Semana14_Almacen-1-.zip"
+  },
+  {
+   "slot": "1-3-1",
+   "name": "01_registrar.png",
+   "kind": "image",
+   "path": "data/files/1-3-1/153-01_registrar.png"
+  },
+  {
+   "slot": "1-3-1",
+   "name": "02_buscar.png",
+   "kind": "image",
+   "path": "data/files/1-3-1/154-02_buscar.png"
+  },
+  {
+   "slot": "1-3-1",
+   "name": "03_actualizar.png",
+   "kind": "image",
+   "path": "data/files/1-3-1/155-03_actualizar.png"
+  },
+  {
+   "slot": "1-3-1",
+   "name": "04_eliminar.png",
+   "kind": "image",
+   "path": "data/files/1-3-1/156-04_eliminar.png"
+  },
+  {
+   "slot": "1-3-1",
+   "name": "05_reporte_ascendente.png",
+   "kind": "image",
+   "path": "data/files/1-3-1/157-05_reporte_ascendente.png"
+  },
+  {
+   "slot": "1-3-1",
+   "name": "06_inorden.png",
+   "kind": "image",
+   "path": "data/files/1-3-1/158-06_inorden.png"
+  },
+  {
+   "slot": "1-3-1",
+   "name": "07_preorden.png",
+   "kind": "image",
+   "path": "data/files/1-3-1/159-07_preorden.png"
+  },
+  {
+   "slot": "1-3-1",
+   "name": "08_postorden.png",
+   "kind": "image",
+   "path": "data/files/1-3-1/160-08_postorden.png"
+  },
+  {
+   "slot": "1-3-1",
+   "name": "09_minimo_maximo.png",
+   "kind": "image",
+   "path": "data/files/1-3-1/161-09_minimo_maximo.png"
+  },
+  {
+   "slot": "1-3-1",
+   "name": "10_stock_bajo.png",
+   "kind": "image",
+   "path": "data/files/1-3-1/162-10_stock_bajo.png"
+  },
+  {
+   "slot": "1-3-1",
+   "name": "11_valor_inventario.png",
+   "kind": "image",
+   "path": "data/files/1-3-1/163-11_valor_inventario.png"
+  },
+  {
+   "slot": "1-3-1",
+   "name": "Proyecto2_Expedientes_Academicos (1).zip",
+   "kind": "file",
+   "path": "data/files/1-3-1/164-Proyecto2_Expedientes_Academicos-1-.zip"
+  },
+  {
+   "slot": "1-3-1",
+   "name": "02_Buscar_estudiante_por_codigo.png",
+   "kind": "image",
+   "path": "data/files/1-3-1/165-02_Buscar_estudiante_por_codigo.png"
+  },
+  {
+   "slot": "1-3-1",
+   "name": "08_Postorden.png",
+   "kind": "image",
+   "path": "data/files/1-3-1/166-08_Postorden.png"
+  },
+  {
+   "slot": "1-3-1",
+   "name": "09_Reporte_Ascendente.png",
+   "kind": "image",
+   "path": "data/files/1-3-1/167-09_Reporte_Ascendente.png"
+  },
+  {
+   "slot": "1-3-1",
+   "name": "10_Minimo_y_Maximo.png",
+   "kind": "image",
+   "path": "data/files/1-3-1/168-10_Minimo_y_Maximo.png"
+  },
+  {
+   "slot": "1-3-1",
+   "name": "11_Registrar_o_Actualizar_Nota.png",
+   "kind": "image",
+   "path": "data/files/1-3-1/169-11_Registrar_o_Actualizar_Nota.png"
+  },
+  {
+   "slot": "1-3-1",
+   "name": "12_Consultar_Promedio.png",
+   "kind": "image",
+   "path": "data/files/1-3-1/170-12_Consultar_Promedio.png"
+  },
+  {
+   "slot": "1-3-1",
+   "name": "13_Promedio_Inferior_al_Limite.png",
+   "kind": "image",
+   "path": "data/files/1-3-1/171-13_Promedio_Inferior_al_Limite.png"
+  },
+  {
+   "slot": "1-3-1",
+   "name": "14_Reporte_por_Carrera_y_Estado.png",
+   "kind": "image",
+   "path": "data/files/1-3-1/172-14_Reporte_por_Carrera_y_Estado.png"
+  },
+  {
+   "slot": "1-3-1",
+   "name": "317dc59a-d21c-4285-999a-2d81dddb03ff.png",
+   "kind": "image",
+   "path": "data/files/1-3-1/173-317dc59a-d21c-4285-999a-2d81dddb03ff.png"
+  },
+  {
+   "slot": "1-3-1",
+   "name": "Infografía académica_ Expedientes con Java y ABB.png",
+   "kind": "image",
+   "path": "data/files/1-3-1/174-Infografia-academica_-Expedientes-con-Java-y-ABB.png"
+  },
+  {
+   "slot": "1-3-1",
+   "name": "Infografía Java_ Actualizar Ficha Académica.png",
+   "kind": "image",
+   "path": "data/files/1-3-1/175-Infografia-Java_-Actualizar-Ficha-Academica.png"
+  },
+  {
+   "slot": "1-3-1",
+   "name": "Infografía Java_ Eliminar estudiante en ABB.png",
+   "kind": "image",
+   "path": "data/files/1-3-1/176-Infografia-Java_-Eliminar-estudiante-en-ABB.png"
+  },
+  {
+   "slot": "1-3-1",
+   "name": "Infografía Java_ Recorrido Inorden en ABB.png",
+   "kind": "image",
+   "path": "data/files/1-3-1/177-Infografia-Java_-Recorrido-Inorden-en-ABB.png"
+  },
+  {
+   "slot": "1-3-1",
+   "name": "Infografía Java_ Recorrido Preorden en ABB.png",
+   "kind": "image",
+   "path": "data/files/1-3-1/178-Infografia-Java_-Recorrido-Preorden-en-ABB.png"
   }
  ]
 }
